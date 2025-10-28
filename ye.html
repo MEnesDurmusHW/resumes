@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Foto & Video Hizmetleri</title>
+  <meta name="description" content="Yemek/kahve menüsü, kıyafet/ürün, kapak/afiş, kampanya & imaj, oyuncu portföyü, otel/kafe tanıtım, Instagram Reels ve daha fazlası." />
+  <style>
+    /* ---- Temel Ayarlar ---- */
+    :root{
+      /* Renkleri burada markana göre güncelleyebilirsin */
+      --bg: #0f1115;
+      --panel: #151924;
+      --ink: #e8ecf1;
+      --muted: #9aa7b3;
+      --brand: #6aa9ff;   /* vurgu rengi */
+      --brand-2: #9b8cff; /* ikincil vurgu */
+      --ok: #62d2a2;
+      --warn: #ffd166;
+      --radius: 14px;
+      --gap: clamp(14px, 2.2vw, 24px);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+    *{ box-sizing: border-box }
+    html,body{ height:100% }
+    body{
+      margin:0;
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+      color: var(--ink);
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(106,169,255,.15), transparent),
+                  radial-gradient(1000px 500px at 120% 0%, rgba(155,140,255,.10), transparent),
+                  var(--bg);
+      letter-spacing:.2px;
+    }
+    a { color: var(--brand); text-decoration: none }
+    a:hover { text-decoration: underline }
+    .wrap{ max-width: 1200px; margin-inline: auto; padding: min(6vw,72px) min(5vw,40px); }
+
+    /* ---- Header ---- */
+    header{ display:grid; gap: 10px; margin-bottom: clamp(24px, 3.2vw, 40px); }
+    .kicker{ color: var(--brand); font-weight: 600; text-transform: uppercase; letter-spacing: .16em; font-size: .8rem; }
+    h1{ margin:0; font-size: clamp(28px, 4.6vw, 44px); line-height: 1.15; font-weight: 800; }
+    .lead{ color: var(--muted); max-width: 68ch; margin-top: 6px; }
+
+    /* ---- Sekme Butonları ---- */
+    .tabs{ display:flex; gap:10px; flex-wrap:wrap; margin-top: 12px; }
+    .tab{
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.08);
+      color: var(--ink);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: .9rem;
+      cursor: default;
+      user-select: none;
+    }
+
+    /* ---- Grid ---- */
+    .grid{ display:grid; gap: var(--gap); grid-template-columns: repeat(12, 1fr); }
+    .section{ margin-top: clamp(24px, 4vw, 48px); }
+    .section h2{ font-size: clamp(20px, 3vw, 28px); margin: 0 0 14px 0; }
+    .cards{ display:grid; gap: var(--gap); grid-template-columns: repeat(12, 1fr); }
+    /* Kart: 12 sütun mobil, ≥700px'de 6, ≥1000px'de 4 */
+    .card{
+      grid-column: span 12;
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: clip;
+      transition: transform .25s ease, border-color .25s ease;
+    }
+    .card:hover{ transform: translateY(-3px); border-color: rgba(255,255,255,.16) }
+    @media (min-width:700px){ .card{ grid-column: span 6 } }
+    @media (min-width:1000px){ .card{ grid-column: span 3 } }
+
+    .card-media{ aspect-ratio: 16/9; background:
+        linear-gradient(120deg, rgba(106,169,255,.22), rgba(155,140,255,.18)),
+        radial-gradient(120% 100% at 100% 0%, rgba(255,255,255,.08), transparent);
+      display:flex; align-items:center; justify-content:center; font-size: 34px; }
+    .card-body{ padding: 16px 16px 18px 16px }
+    .card h3{ margin: 0 0 6px 0; font-size: 1.05rem; }
+    .chips{ display:flex; flex-wrap:wrap; gap:8px; margin-top: 10px; }
+    .chip{ font-size: .78rem; padding: 6px 10px; border-radius: 999px; border: 1px solid rgba(255,255,255,.10); color: var(--muted); background: rgba(255,255,255,.03); white-space: nowrap; }
+
+    /* ---- CTA ---- */
+    .cta{ margin-top: clamp(24px,3.5vw,40px); display:flex; gap:12px; flex-wrap:wrap; align-items:center }
+    .btn{ display:inline-flex; align-items:center; gap:10px; padding: 12px 18px; border-radius: 12px; border: 1px solid rgba(255,255,255,.10); background:
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.05)); color: var(--ink); font-weight: 600; text-decoration: none; }
+    .btn--primary{ background:
+        linear-gradient(180deg, rgba(106,169,255,.33), rgba(106,169,255,.22)); border-color: rgba(106,169,255,.45); }
+    .hint{ color: var(--muted); font-size: .92rem }
+
+    /* ---- Footer ---- */
+    footer{ margin-top: clamp(40px,6vw,72px); border-top: 1px solid rgba(255,255,255,.08); padding-top: 18px; color: var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size: .92rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <span class="kicker" aria-hidden="true">Foto &amp; Video</span>
+      <h1>Yemek, Ürün, Moda ve Mekan için <br/>Profesyonel Çekimler</h1>
+      <p class="lead">Menü ve kampanyalardan otel–kafe tanıtımlarına, modelli/modellsiz ürün çekimlerine, Instagram Reels ve oyuncu portföyüne kadar uçtan uca prodüksiyon.</p>
+      <div class="tabs" role="list" aria-label="Hizmet kategorileri">
+        <span class="tab">Fotoğraf</span>
+        <span class="tab">Video</span>
+        <span class="tab">Retouch &amp; Kurgu</span>
+        <span class="tab">Sosyal İçerik</span>
+      </div>
+    </header>
+
+    <!-- Mevcut Hizmetler (Güncel Liste) -->
+    <section class="section" aria-labelledby="mevcut">
+      <h2 id="mevcut">Mevcut Hizmetler</h2>
+      <div class="cards">
+        <!-- 1: Yemek/Kahve -->
+        <article class="card">
+          <div class="card-media" aria-hidden="true">🍽️</div>
+          <div class="card-body">
+            <h3>Yemek / Kahve Menü Çekimi (Foto + Video)</h3>
+            <p class="hint">Restoran, kafe ve üçüncü dalga kahveciler için menü & sosyal içerik.</p>
+            <div class="chips">
+              <span class="chip">Food Styling</span>
+              <span class="chip">Reels/Shorts</span>
+              <span class="chip">Işık Şemaları</span>
+            </div>
+          </div>
+        </article>
+        <!-- 2: Kıyafet/Ürün -->
+        <article class="card">
+          <div class="card-media" aria-hidden="true">👕</div>
+          <div class="card-body">
+            <h3>Kıyafet / Ürün Çekimi (Modelsiz &amp; Modelli)</h3>
+            <p class="hint">E-ticaret packshot, lookbook ve kampanya içerikleri.</p>
+            <div class="chips">
+              <span class="chip">Packshot</span>
+              <span class="chip">Lookbook</span>
+              <span class="chip">360°/Döner Platform</span>
+            </div>
+          </div>
+        </article>
+        <!-- 3: Kapak/Afiş -->
+        <article class="card">
+          <div class="card-media" aria-hidden="true">🖼️</div>
+          <div class="card-body">
+            <h3>Kapak, Baskı, Afiş Foto</h3>
+            <p class="hint">Dergi kapağı, afiş ve baskı odaklı yüksek çözünürlüklü görseller.</p>
+            <div class="chips">
+              <span class="chip">CMYK Hazırlık</span>
+              <span class="chip">Tipografi Eşleşmesi</span>
+            </div>
+          </div>
+        </article>
+        <!-- 4: Kampanya/İmaj/Still life -->
+        <article class="card">
+          <div class="card-media" aria-hidden="true">📢</div>
+          <div class="card-body">
+            <h3>Kampanya, İmaj, Still Life, Online</h3>
+            <p class="hint">Marka imajı, lansman ve dijital kampanya görselleri.</p>
+            <div class="chips">
+              <span class="chip">Moodboard</span>
+              <span class="chip">Set Tasarımı</span>
+              <span class="chip">Color Grading</span>
+            </div>
+          </div>
+        </article>
+        <!-- 5: Oyuncu Portföy -->
+        <article class="card">
+          <div class="card-media" aria-hidden="true">🎭</div>
+          <div class="card-body">
+            <h3>Oyuncu Portföy (Foto + Video)</h3>
+            <p class="hint">Headshot, tam boy, monolog/şovreel ve kısa tanıtımlar.</p>
+            <div class="chips">
+              <span class="chip">Headshot</span>
+              <span class="chip">Showreel</span>
+              <span class="chip">Casting Koçluğu</span>
+            </div>
+          </div>
+        </article>
+        <!-- 6: Otel/Kafe Tanıtım -->
+        <article class="card">
+          <div class="card-media" aria-hidden="true">🏨</div>
+          <div class="card-body">
+            <h3>Otel, Kafe vb. Tanıtım (Foto + Video)</h3>
+            <p class="hint">Mekan turu, oda & menü tanıtımları, personel portreleri.</p>
+            <div class="chips">
+              <span class="chip">Mekan Turu</span>
+              <span class="chip">Drone</span>
+              <span class="chip">Google Maps Görseli</span>
+            </div>
+          </div>
+        </article>
+        <!-- 7: Instagram Reels -->
+        <article class="card">
+          <div class="card-media" aria-hidden="true">📱</div>
+          <div class="card-body">
+            <h3>Instagram için Reels</h3>
+            <p class="hint">Brief → çekim → kurgu → kapak & altyazı; haftalık/aylık yayın ritmi.</p>
+            <div class="chips">
+              <span class="chip">Dikey 9:16</span>
+              <span class="chip">Hook &amp; CTA</span>
+              <span class="chip">Ses &amp; Trend</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Ekstra Hizmet Önerileri (opsiyonel) -->
+    <section class="section" aria-labelledby="ekstra">
+      <h2 id="ekstra">Ekstra Hizmet Önerileri</h2>
+      <div class="cards">
+        <article class="card"><div class="card-media" aria-hidden="true">🚁</div><div class="card-body"><h3>Drone / FPV Havadan Çekim</h3><p class="hint">Mekan, etkinlik ve kampanyalara sinematik üst açı.</p><div class="chips"><span class="chip">Lisanslı Pilot</span><span class="chip">Reklam Uyumu</span></div></div></article>
+        <article class="card"><div class="card-media" aria-hidden="true">🛍️</div><div class="card-body"><h3>E‑Ticaret için 360° / Stop Motion</h3><p class="hint">Döner platform, GIF/MP4 döngüler, hızlı yükleme için optimize.</p><div class="chips"><span class="chip">Şablonlu Işık</span><span class="chip">Renk Tutarlılığı</span></div></div></article>
+        <article class="card"><div class="card-media" aria-hidden="true">🎤</div><div class="card-body"><h3>Röportaj / Marka Hikâyesi Videoları</h3><p class="hint">Kurucu hikâyesi, müşteri görüşü (testimonial), backstage.</p><div class="chips"><span class="chip">2‑Kamera</span><span class="chip">Yaka Mikrofon</span></div></div></article>
+        <article class="card"><div class="card-media" aria-hidden="true">👔</div><div class="card-body"><h3>Kurumsal Portre &amp; LinkedIn Headshot</h3><p class="hint">Tek kişi veya ekip günleri; aynı ışık & arka plan seti.</p><div class="chips"><span class="chip">Retouch</span><span class="chip">Arka Plan Seti</span></div></div></article>
+        <article class="card"><div class="card-media" aria-hidden="true">🎬</div><div class="card-body"><h3>Kurgu, Renk, Ses Paketi</h3><p class="hint">Proxy–final workflow, LUT, noise reduction, miks & master.</p><div class="chips"><span class="chip">DaVinci</span><span class="chip">Premiere</span><span class="chip">RX</span></div></div></article>
+        <article class="card"><div class="card-media" aria-hidden="true">🎪</div><div class="card-body"><h3>Etkinlik Foto &amp; Aftermovie</h3><p class="hint">Lansman, workshop, konser; kısa teslim opsiyonu.</p><div class="chips"><span class="chip">Same‑Day Select</span><span class="chip">Highlight Reel</span></div></div></article>
+        <article class="card"><div class="card-media" aria-hidden="true">🧭</div><div class="card-body"><h3>Lokasyon Keşfi &amp; Prodüksiyon Planlama</h3><p class="hint">İzinler, shot‑list, call sheet, ekip–ekipman koordinasyonu.</p><div class="chips"><span class="chip">Shotlist</span><span class="chip">Call Sheet</span></div></div></article>
+        <article class="card"><div class="card-media" aria-hidden="true">🧑‍💻</div><div class="card-body"><h3>İçerik Takvimi &amp; Kanal Yönetimi</h3><p class="hint">Aylık içerik planı, thumbnail/kapak, yayın ve raporlama.</p><div class="chips"><span class="chip">A/B Kapak</span><span class="chip">Analytics</span></div></div></article>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <div class="cta" role="group" aria-label="İletişim">
+      <a class="btn btn--primary" href="mailto:hello@ornekstudyo.com">Teklif Al</a>
+      <a class="btn" href="tel:+905551112233">Hemen Ara</a>
+      <span class="hint">İsteğe göre paketler ve sürekli içerik anlaşmaları yapılabilir.</span>
+    </div>
+
+    <footer>
+      <span>© 2025 Ornek Stüdyo</span>
+      <span>İstanbul • Teslim: RAW/PSD + web optimize JPEG/MP4</span>
+    </footer>
+  </div>
+</body>
+</html>
